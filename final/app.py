@@ -5,9 +5,9 @@ import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from closest_pair import closest
-from generate_inputs import generate_closest_pair_file, generate_integer_mult_file
-from int_mul import karatsuba
+from src.closest_pair import closest
+from src.generate_inputs import generate_closest_pair_file, generate_integer_mult_file
+from src.int_mul import karatsuba
 
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
