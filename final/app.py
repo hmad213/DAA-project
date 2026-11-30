@@ -12,8 +12,6 @@ from src.int_mul import karatsuba
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
 
-# inputs/ (with closest_pair/ and integer_mult/) next to this script,
-# so it is found no matter which directory the program is launched from
 INPUTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inputs")
 PREVIEW_MAX_LINES = 150
 PREVIEW_MAX_CHARS = 6000
@@ -106,7 +104,7 @@ class AlgorithmRunnerApp(tk.Tk):
             main, text="Divide & Conquer Algorithm Runner", style="Title.TLabel"
         ).pack(anchor="w", pady=(0, 10))
 
-        # --- STEP 1: SELECT ALGORITHM ---
+        # Algorithm selector
         step1 = self._card(main, "1. Select Algorithm")
         radio_row = self._frame(step1, fill="x", padx=12, pady=(0, 10))
         for text, value, padx in (
@@ -118,7 +116,7 @@ class AlgorithmRunnerApp(tk.Tk):
                 command=self._on_algorithm_change,
             ).pack(side="left", padx=padx)
 
-        # --- STEP 2: CHOOSE OR GENERATE INPUT ---
+        # Choose input
         step2 = self._card(main, "2. Select or Generate Input", title_pady=(8, 6))
 
         row_preset = self._frame(step2, fill="x", padx=12, pady=3)
@@ -147,7 +145,7 @@ class AlgorithmRunnerApp(tk.Tk):
             command=self._generate_random_testcase,
         ).pack(side="left")
 
-        # --- STEP 3: SCROLLABLE FILE PREVIEW (SIZE-LIMITED) ---
+        # file preview
         step3 = self._frame(main, fill="x", pady=5)
         preview_hdr = self._frame(step3, fill="x", padx=12, pady=(8, 4))
         ttk.Label(preview_hdr, text="3. Input Preview", style="Step.TLabel").pack(
@@ -161,7 +159,7 @@ class AlgorithmRunnerApp(tk.Tk):
             preview_box, 8, "#e2e8f0", 9, "none", hscroll=True
         )
 
-        # --- STEP 4: RUN & ANSWER ---
+        # buttons
         run_row = self._frame(main, style="Main.TFrame", fill="x", pady=6)
         ttk.Button(
             run_row, text="⟳  Refresh", style="Run.TButton",
